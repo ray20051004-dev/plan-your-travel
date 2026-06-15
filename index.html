@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A TRIP TO YOUR DREAM - 特种兵旅程高精设计器</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/drag-drop-touch@1.0.8/DragDropTouch.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=M+PLUS+Rounded+1c:wght@500;700&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 避免 Vue 模板闪烁 */
+        [v-cloak] { display: none; }
+
+        /* 全站强制中文字体应用为高级圆体 */
+        body, input, button, select, textarea {
+            font-family: 'M PLUS Rounded 1c', 'Microsoft YaHei', sans-serif !important;
+        }
+
+        /* 统一英文/数字部分转换为柔和粉色手写体 */
+        .handwritten-brand {
+            font-family: 'Caveat', 'Fredoka', cursive !important;
+            color: #ffb7c5 !important; /* 嫩粉色 */
+        }
+        
+        .eng-sub {
+            font-family: 'Fredoka', cursive !important;
+            color: #ffb7c5 !important;
+        }
+
+        /* 页面三阶段渐隐过渡 */
+        .fade-enter-active, .fade-leave-active {
+            transition: opacity 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .fade-enter-from, .fade-leave-to {
+            opacity: 0;
+        }
+
+        /* Vue Transition Group 拖拽平滑动画 */
+        .card-move, .card-enter-active, .card-leave-active {
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .card-enter-from, .card-leave-to {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+        .card-leave-active { position: absolute; width: 100%; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Figma 设计：淡绿色系网格纹理背景 */
+        .bg-grid-green {
+            background-size: 35px 35px;
+            background-image: linear-gradient(to right, rgba(208, 235, 183, 0.2) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(208, 235, 183, 0.2) 1px, transparent 1px);
+        }
+        
+        .leaflet-container {
+            font-family: 'M PLUS Rounded 1c', sans-serif !important;
+        }
+
+</html>
